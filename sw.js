@@ -1,4 +1,4 @@
-const CACHE_NAME = "imposter-v3";
+const CACHE_NAME = "pakhandi-v1";
 const ASSETS = ["./index.html", "./style.css", "./app.js", "./words.js", "./manifest.json"];
 
 self.addEventListener("install", (e) => {
