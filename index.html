@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07071a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Imposter – Das Punjabi Wort-Rätsel Party-Spiel. Finde den Imposter unter deinen Freunden!">
+  <title>ਇੰਪੋਸਟਰ – Imposter</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ====== HOME SCREEN ====== -->
+    <div id="screen-home" class="screen active">
+      <div class="logo-icon animate-bounce">🕵️</div>
+      <h1 class="title-punjabi">ਇੰਪੋਸਟਰ</h1>
+      <p class="subtitle">Imposter</p>
+      <div class="divider"></div>
+      <p class="screen-desc">Das Wort-Rätsel<br>Party-Spiel</p>
+      <div class="spacer-lg"></div>
+      <button id="btn-start" class="btn btn-primary">🎮 Spiel starten</button>
+      <div class="spacer-sm"></div>
+      <button id="btn-howto" class="btn btn-ghost btn-sm">📖 ਖੇਡ ਦੇ ਨਿਯਮ – Anleitung</button>
+      <p class="version-tag">v1.0 · Pass & Play</p>
+    </div>
+
+    <!-- ====== HOW TO PLAY (Punjabi) ====== -->
+    <div id="screen-howto" class="screen">
+      <h2 class="screen-title">📖 ਖੇਡ ਦੇ ਨਿਯਮ</h2>
+      <p class="subtitle" style="margin-bottom:8px">Khed de Niyam – Spielregeln</p>
+      <div class="glass-card howto-card">
+        <div class="howto-step">🎯 <strong>ਮਕਸਦ:</strong> ਇੱਕ ਖਿਡਾਰੀ "Imposter" ਹੈ। ਬਾਕੀ ਸਾਰਿਆਂ ਨੂੰ ਇੱਕੋ ਸ਼ਬਦ ਮਿਲਦਾ ਹੈ, ਪਰ Imposter ਨੂੰ ਨਹੀਂ।<br><em>Ik khidaari "Imposter" hai. Baaki saareyan nu ikko shabd milda hai, par Imposter nu nahi.</em></div>
+        <div class="howto-step">📱 <strong>ਸ਼ੁਰੂ:</strong> ਹਰ ਖਿਡਾਰੀ ਵਾਰੀ-ਵਾਰੀ ਫ਼ੋਨ ਫੜਦਾ ਹੈ ਤੇ ਆਪਣਾ ਸ਼ਬਦ ਵੇਖਦਾ ਹੈ। ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ!<br><em>Har khidaari vaari-vaari phone phardda hai te apna shabd vekhda hai. Kise nu na dasso!</em></div>
+        <div class="howto-step">💬 <strong>ਗੱਲਬਾਤ:</strong> ਹਰ ਕੋਈ ਇੱਕ-ਇੱਕ ਸ਼ਬਦ ਦਾ ਸੰਕੇਤ ਦਿੰਦਾ ਹੈ। ਸਿੱਧਾ ਨਾ ਦੱਸੋ!<br><em>Har koi ik-ik shabd da sanket dinda hai. Siddha na dasso!</em></div>
+        <div class="howto-step">🗳️ <strong>ਵੋਟ:</strong> ਸਾਰੇ ਵੋਟ ਕਰਦੇ ਹਨ – ਕੌਣ ਹੈ Imposter?<br><em>Saare vote karde han – kaun hai Imposter?</em></div>
+        <div class="howto-step">🕶️ <strong>Undercover:</strong> Imposter ਨੂੰ ਇੱਕ ਮਿਲਦਾ-ਜੁਲਦਾ ਸ਼ਬਦ ਮਿਲਦਾ ਹੈ। ਹੋਰ ਵੀ ਔਖਾ!<br><em>Imposter nu ik milda-julda shabd milda hai. Hor vi aukha!</em></div>
+      </div>
+      <div class="spacer-lg"></div>
+      <button id="btn-howto-back" class="btn btn-primary">← ਵਾਪਸ – Zurück</button>
+    </div>
+
+    <!-- ====== SETUP: MODE ====== -->
+    <div id="screen-mode" class="screen">
+      <h2 class="screen-title">Spielmodus wählen</h2>
+      <p class="screen-desc">Wie wollt ihr spielen?</p>
+      <div class="spacer-md"></div>
+      <h3 class="screen-title" style="font-size:1rem">Sprache</h3>
+      <div class="spacer-sm"></div>
+      <div id="lang-cards" class="mode-cards" style="flex-direction:row;gap:10px">
+        <div class="mode-card selected" data-lang="punjabi" style="flex:1;text-align:center">
+          <div class="mode-card-title" style="justify-content:center">🇮🇳</div>
+          <div class="mode-card-desc">ਪੰਜਾਬੀ</div>
+        </div>
+        <div class="mode-card" data-lang="deutsch" style="flex:1;text-align:center">
+          <div class="mode-card-title" style="justify-content:center">🇩🇪</div>
+          <div class="mode-card-desc">Deutsch</div>
+        </div>
+      </div>
+      <div class="spacer-md"></div>
+      <h3 class="screen-title" style="font-size:1rem">Spielmodus</h3>
+      <div class="spacer-sm"></div>
+      <div class="mode-cards">
+        <div class="mode-card" data-mode="classic" id="mode-classic">
+          <div class="mode-card-title">🎯 Classic</div>
+          <div class="mode-card-desc">Alle kennen das Wort – einer nicht. Finde den Imposter!</div>
+        </div>
+        <div class="mode-card" data-mode="undercover" id="mode-undercover">
+          <div class="mode-card-title">🕶️ Undercover</div>
+          <div class="mode-card-desc">Der Imposter bekommt ein ähnliches Wort. Schwieriger zu erkennen!</div>
+        </div>
+      </div>
+      <div class="spacer-lg"></div>
+      <button id="btn-mode-next" class="btn btn-primary" disabled>Weiter →</button>
+      <div class="spacer-sm"></div>
+      <button id="btn-mode-back" class="btn btn-ghost btn-sm">← Zurück</button>
+    </div>
+
+    <!-- ====== SETUP: PLAYERS ====== -->
+    <div id="screen-players" class="screen">
+      <h2 class="screen-title">Wie viele Spieler?</h2>
+      <p class="screen-desc">3 bis 10 Spieler möglich</p>
+      <div class="player-counter">
+        <button id="btn-minus" class="counter-btn">−</button>
+        <span id="player-count" class="count">4</span>
+        <button id="btn-plus" class="counter-btn">+</button>
+      </div>
+      <div class="spacer-sm"></div>
+      <h3 class="screen-title" style="font-size:1.1rem">Kategorie</h3>
+      <div class="spacer-sm"></div>
+      <div id="category-grid" class="category-grid">
+        <div class="chip selected" data-cat="alle">🎲 Alle</div>
+        <!-- populated by JS -->
+      </div>
+      <div class="spacer-lg"></div>
+      <button id="btn-players-next" class="btn btn-primary">Weiter →</button>
+      <div class="spacer-sm"></div>
+      <button id="btn-players-back" class="btn btn-ghost btn-sm">← Zurück</button>
+    </div>
+
+    <!-- ====== SETUP: NAMES ====== -->
+    <div id="screen-names" class="screen">
+      <h2 class="screen-title">Spielernamen</h2>
+      <p class="screen-desc">Optional – oder einfach überspringen</p>
+      <div class="spacer-md"></div>
+      <div id="name-inputs" class="name-inputs">
+        <!-- populated by JS -->
+      </div>
+      <div class="spacer-lg"></div>
+      <button id="btn-names-next" class="btn btn-primary">🚀 Spiel starten!</button>
+      <div class="spacer-sm"></div>
+      <button id="btn-names-back" class="btn btn-ghost btn-sm">← Zurück</button>
+    </div>
+
+    <!-- ====== WORD REVEAL ====== -->
+    <div id="screen-reveal" class="screen">
+      <button id="btn-abort-reveal" class="abort-btn">&times;</button>
+      <div class="progress-bar">
+        <div id="reveal-progress" class="progress-fill" style="width: 0%"></div>
+      </div>
+      <p id="reveal-player-name" class="reveal-player-name"></p>
+      <p class="reveal-instruction">Nur du darfst auf den Bildschirm schauen!</p>
+      <div id="reveal-area" class="reveal-area hidden-state">
+        <div id="reveal-hidden-content">
+          <div class="reveal-tap-hint">👆</div>
+          <div class="reveal-tap-text">Tippe zum Aufdecken</div>
+        </div>
+        <div id="reveal-shown-content" style="display:none"></div>
+      </div>
+      <div class="spacer-lg"></div>
+      <button id="btn-reveal-next" class="btn btn-success" style="display:none">✓ Gesehen – Weiter</button>
+    </div>
+
+    <!-- ====== DISCUSSION ====== -->
+    <div id="screen-discussion" class="screen">
+      <button id="btn-abort-discuss" class="abort-btn">&times;</button>
+      <div class="round-info">💬 Diskussionsrunde</div>
+      <h2 class="screen-title">Gebt Hinweise!</h2>
+      <p class="screen-desc">Jeder Spieler gibt reihum einen<br>Ein-Wort-Hinweis zum Wort.</p>
+      <div class="spacer-md"></div>
+      <div id="timer-display" class="timer-display">2:00</div>
+      <p class="timer-label">Verbleibende Zeit</p>
+      <div class="spacer-lg"></div>
+      <button id="btn-vote" class="btn btn-primary">🗳️ Zur Abstimmung</button>
+      <div class="spacer-sm"></div>
+      <div style="display:flex;gap:8px;width:100%;max-width:320px">
+        <button id="btn-timer-toggle" class="btn btn-ghost btn-sm" style="flex:1">⏸ Pause</button>
+        <button id="btn-timer-reset" class="btn btn-ghost btn-sm" style="flex:1">🔄 Reset</button>
+      </div>
+    </div>
+
+    <!-- ====== VOTING ====== -->
+    <div id="screen-vote" class="screen">
+      <button id="btn-abort-vote" class="abort-btn">&times;</button>
+      <h2 class="screen-title">🗳️ Abstimmung</h2>
+      <p id="vote-instruction" class="screen-desc"></p>
+      <div class="spacer-md"></div>
+      <div id="vote-grid" class="vote-grid">
+        <!-- populated by JS -->
+      </div>
+      <div class="spacer-lg"></div>
+      <button id="btn-skip-vote" class="btn btn-ghost btn-sm">Abstimmung überspringen →</button>
+    </div>
+
+    <!-- ====== RESULTS ====== -->
+    <div id="screen-results" class="screen">
+      <div class="glass-card result-card">
+        <div id="result-emoji" class="result-emoji"></div>
+        <div id="result-title" class="result-title"></div>
+        <div id="result-imposter" class="result-imposter-name"></div>
+        <div class="result-word-section">
+          <div class="result-word-label">Das geheime Wort war</div>
+          <div id="result-word-punjabi" class="result-word-punjabi"></div>
+          <div id="result-word-detail" class="result-word-detail"></div>
+        </div>
+        <div id="result-undercover-section" class="result-word-section" style="display:none">
+          <div class="result-word-label">Der Imposter hatte</div>
+          <div id="result-word2-punjabi" class="result-word-punjabi"></div>
+          <div id="result-word2-detail" class="result-word-detail"></div>
+        </div>
+        <div id="vote-results" class="vote-results"></div>
+      </div>
+      <div class="spacer-lg"></div>
+      <button id="btn-play-again" class="btn btn-primary">🔄 Nochmal spielen</button>
+      <div class="spacer-sm"></div>
+      <button id="btn-go-home" class="btn btn-ghost btn-sm">🏠 Startseite</button>
+    </div>
+
+  </div>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
